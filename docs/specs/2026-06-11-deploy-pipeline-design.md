@@ -19,7 +19,7 @@ deploy: the CV maker (`cv-generator-platform`).
 | Jenkins location | Same server, in Docker, behind Traefik at `jenkins.<domain>` |
 | CV maker dockerization | Included in this project (Dockerfiles + prod compose in its repo) |
 | Trigger | Manual "Build with Parameters" |
-| Domain | `cvcarft.com`, passed as a job parameter — other domains work by pointing DNS at the server |
+| Domain | `cvcrafthq.com`, passed as a job parameter — other domains work by pointing DNS at the server |
 
 ## Architecture
 
@@ -85,7 +85,7 @@ lives in named volumes and survives redeploys.
 - Local: `docker compose config` on both compose files, shellcheck on
   `bootstrap.sh`, local image builds of the CV backend/frontend.
 - Real verification: bootstrap the server, run the job, confirm
-  `https://cv.cvcarft.com` serves the app end-to-end (login included).
+  `https://cv.cvcrafthq.com` serves the app end-to-end (login included).
 
 ## Out of scope (YAGNI)
 

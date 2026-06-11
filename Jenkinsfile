@@ -25,7 +25,7 @@ pipeline {
                defaultValue: 'cv',
                description: 'Short app id. Used as the compose project name and (unless ROOT_DOMAIN) the subdomain: <APP_NAME>.<DOMAIN>')
         string(name: 'DOMAIN',
-               defaultValue: 'cvcarft.com',
+               defaultValue: 'cvcrafthq.com',
                description: 'Base domain. DNS for it (ideally a wildcard) must point at this server.')
         booleanParam(name: 'ROOT_DOMAIN',
                defaultValue: false,

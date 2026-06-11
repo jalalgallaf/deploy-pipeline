@@ -7,12 +7,12 @@ Turns one Ubuntu server into a self-serve deployment platform:
 - Deploying an app = "Build with Parameters" → repo, branch, app name, domain → live at `https://<app>.<domain>`
 
 ```
-                    ┌──────────────────────── Ubuntu server ───────────────────────┐
- *.cvcarft.com ───▶ │  Traefik :80/:443 ──┬─▶ jenkins.cvcarft.com  (Jenkins)       │
- (wildcard DNS)     │   auto-HTTPS        ├─▶ cv.cvcarft.com       (CV frontend)   │
-                    │                     ├─▶ auth.cv.cvcarft.com  (Keycloak)      │
-                    │                     └─▶ <next-app>.<any-domain-you-point>    │
-                    └───────────────────────────────────────────────────────────────┘
+                      ┌─────────────────────── Ubuntu server ───────────────────────┐
+ *.cvcrafthq.com ───▶ │  Traefik :80/:443 ──┬─▶ jenkins.cvcrafthq.com  (Jenkins)     │
+ (wildcard DNS)       │   auto-HTTPS        ├─▶ cv.cvcrafthq.com       (CV frontend) │
+                      │                     ├─▶ auth.cv.cvcrafthq.com  (Keycloak)    │
+                      │                     └─▶ <next-app>.<any-domain-you-point>    │
+                      └──────────────────────────────────────────────────────────────┘
 ```
 
 ## 1. One-time server setup
@@ -25,12 +25,12 @@ cp .env.example .env        # edit: domain, ACME email, dashboard password
 sudo bash bootstrap.sh
 ```
 
-DNS: create a **wildcard A record** `*.cvcarft.com → <server IP>` (plus the bare
-`cvcarft.com → <server IP>` if you want apps on the root domain). Other domains
+DNS: create a **wildcard A record** `*.cvcrafthq.com → <server IP>` (plus the bare
+`cvcrafthq.com → <server IP>` if you want apps on the root domain). Other domains
 work the same way — point them at the server and pass them as the `DOMAIN`
 parameter.
 
-Then open `https://jenkins.cvcarft.com`, get the initial admin password:
+Then open `https://jenkins.cvcrafthq.com`, get the initial admin password:
 
 ```bash
 docker exec platform-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
@@ -48,8 +48,8 @@ finish the setup wizard (suggested plugins are enough), and create the job:
 |---|---|---|
 | `REPO_URL` | Git repo to deploy | cv-generator-platform |
 | `BRANCH` | Branch to deploy | `main` |
-| `APP_NAME` | Compose project name + subdomain | `cv` → `cv.cvcarft.com` |
-| `DOMAIN` | Base domain (any domain pointed at this server) | `cvcarft.com` |
+| `APP_NAME` | Compose project name + subdomain | `cv` → `cv.cvcrafthq.com` |
+| `DOMAIN` | Base domain (any domain pointed at this server) | `cvcrafthq.com` |
 | `ROOT_DOMAIN` | Serve at bare `DOMAIN` instead of a subdomain | off |
 | `COMPOSE_FILE` | Compose file in the repo | `docker-compose.prod.yml` |
 | `ENV_CREDENTIALS_ID` | Jenkins *secret file* credential copied to `.env` | `cv-env` |
