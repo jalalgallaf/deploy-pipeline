@@ -58,6 +58,12 @@ services:
       - web
     volumes:
       - jenkins-home:/var/jenkins_home
+      # Bind-mount the workspace from the host at an IDENTICAL path. The deploy
+      # pipeline runs `docker compose` against the host daemon, so apps that use
+      # relative bind mounts (e.g. Keycloak realm import) need their workspace
+      # files to exist at the same path on the host — otherwise the daemon mounts
+      # empty auto-created dirs. The path must match inside and out to work.
+      - /var/jenkins_home/workspace:/var/jenkins_home/workspace
       - /var/run/docker.sock:/var/run/docker.sock
     labels:
       - traefik.enable=true
