@@ -23,6 +23,20 @@ else
   echo "    Docker already installed: $(docker --version)"
 fi
 
+echo "==> Ensuring 'docker compose' v2 plugin is available"
+# A distro Docker (e.g. apt 'docker.io') may lack the compose plugin that
+# get.docker.com bundles. Install it so the stack can be brought up below.
+if ! docker compose version >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update -y && apt-get install -y docker-compose-v2
+  else
+    echo "ERROR: 'docker compose' missing and no apt-get to install it. Install the compose plugin manually." >&2
+    exit 1
+  fi
+else
+  echo "    docker compose present: $(docker compose version | head -1)"
+fi
+
 echo "==> Configuring firewall (ufw): allow 22, 80, 443"
 if command -v ufw >/dev/null 2>&1; then
   ufw allow 22/tcp

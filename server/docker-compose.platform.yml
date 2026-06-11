@@ -12,7 +12,9 @@ volumes:
 
 services:
   traefik:
-    image: traefik:v3.3
+    # v3.7+ vendors a Docker client that negotiates API >= 1.44, which the host
+    # Docker 29.x requires (older Traefik fell back to API 1.24 and was rejected).
+    image: traefik:v3.7.5
     container_name: platform-traefik
     restart: unless-stopped
     command:
